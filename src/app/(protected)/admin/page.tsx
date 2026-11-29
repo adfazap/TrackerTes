@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { Brand } from "@/components/brand";
+import { SignOutButton } from "@/components/sign-out-button";
 import { requirePermission } from "@/lib/session";
 import { listAnyNotes } from "@/services/notes.service";
 import { Button } from "@/components/ui/button";
@@ -14,7 +16,18 @@ export default async function AdminPage() {
   const { data: notes, meta } = await listAnyNotes({ limit: 50, offset: 0 });
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <>
+      <header className="border-b bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 sm:px-10">
+          <Brand />
+          <SignOutButton />
+        </div>
+      </header>
+      <main
+        id="main-content"
+        className="mx-auto max-w-6xl px-6 py-12 sm:px-10 sm:py-16"
+      >
+        <div className="mx-auto max-w-3xl">
       <p className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
         <ShieldCheck className="size-4" aria-hidden="true" /> Admin access
       </p>
@@ -64,6 +77,8 @@ export default async function AdminPage() {
           </Link>
         </Button>
       </div>
-    </div>
+        </div>
+      </main>
+    </>
   );
 }

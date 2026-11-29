@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="KampusKu — Penjadwalan Rutinitas Harian Otomatis (Reverse-Time Scheduler) untuk Mahasiswa Komuter KRL.">
+  <title>Rutinitas KRL — KampusKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <!-- Navigasi Samping (Desktop) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/>
+            <rect x="3" y="11" width="18" height="7" rx="2"/>
+            <path d="M7 18l-1.5 2.5"/>
+            <path d="M17 18l1.5 2.5"/>
+            <circle cx="7.5" cy="14.5" r="1"/>
+            <circle cx="16.5" cy="14.5" r="1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">KampusKu</span>
+          <span class="brand-tag">PWA Komuter v1.0</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="index.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+        <a href="rutinitas.html" class="side-nav-link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Rutinitas KRL</span>
+        </a>
+        <a href="jadwal.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2"/>
+            <path d="M8 2v4M16 2v4M3 10h18"/>
+          </svg>
+          <span>Jadwal &amp; Absensi</span>
+        </a>
+        <a href="kehadiran.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Rekap Kehadiran</span>
+        </a>
+        <a href="pengeluaran.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M16 12h.01"/>
+            <path d="M2 10h20"/>
+          </svg>
+          <span>Pengeluaran</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="sidebar-card-label">Mesin Penjadwal Mundur</p>
+        <div class="sensor-row">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span>Durasi KRL</span>
+          <span class="mono">60 mnt</span>
+        </div>
+        <div class="sensor-row">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span>Tidur Minimal</span>
+          <span class="mono">6 jam</span>
+        </div>
+        <p class="sidebar-card-hint">
+          Dihitung otomatis dari <strong>jam mulai kelas pertama aktif</strong> setiap hari.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-area" id="top">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <span class="mobile-brand-badge" aria-hidden="true">K</span>
+            <span class="mobile-brand-name">KampusKu</span>
+          </div>
+          <div>
+            <p class="eyebrow">Modul 1 (SCH-02) &bull; Reverse-Time Scheduler</p>
+            <h1 class="page-title">Rutinitas Harian &amp; Keberangkatan KRL</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="jadwal.html" class="btn btn-outline">Kelola Kelas Kosong</a>
+          <a href="index.html#modal-absen" class="btn btn-success">Absen Hadir</a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="dashboard">
+        <!-- Hero Ringkasan Reverse-Time -->
+        <section class="hero-banner" aria-label="Target rutinitas hari ini">
+          <div class="hero-main">
+            <div class="hero-chips">
+              <span class="chip chip-light">Reverse-Time Aktif</span>
+              <span class="chip chip-glass">Senin, 30 November 2026</span>
+            </div>
+            <h2 class="hero-title">Acuan Kelas Pertama: 08:00 WIB (Algoritma &amp; Pemrograman)</h2>
+            <p class="hero-meta">
+              Batas tidur malam sebelumnya <strong>22:00 WIB (H-1)</strong> agar durasi tidur 6 jam terpenuhi sebelum bangun <strong>04:00 WIB</strong> dan naik KRL <strong>07:00 WIB</strong>.
+            </p>
+          </div>
+          <div class="hero-cta-group">
+            <div class="hero-countdown">
+              <span class="hero-countdown-label">Target Naik Commuter Line</span>
+              <span class="hero-countdown-value mono">07:00 WIB</span>
+              <span class="hero-countdown-sub">St. Depok &rarr; St. UI (1 jam)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Strip KPI Rutinitas -->
+        <section class="kpi-grid" aria-label="Parameter waktu rutinitas">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Kelas Pertama (T)</span>
+              <span class="badge badge-info">Aktif</span>
+            </div>
+            <p class="kpi-value mono">08:00</p>
+            <p class="kpi-sub">Gedung Fasilkom, R.302</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Berangkat KRL</span>
+              <span class="badge badge-success">T - 1 jam</span>
+            </div>
+            <p class="kpi-value mono">07:00</p>
+            <p class="kpi-sub">Estimasi perjalanan 1 jam</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Bangun &amp; Makan</span>
+              <span class="badge badge-warning">T - 4 jam</span>
+            </div>
+            <p class="kpi-value mono">04:00</p>
+            <p class="kpi-sub">Makan &rarr; Mandi &rarr; Persiapan</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Batas Tidur (H-1)</span>
+              <span class="badge badge-purple">T - 10 jam</span>
+            </div>
+            <p class="kpi-value mono">22:00</p>
+            <p class="kpi-sub">Minimal durasi tidur 6 jam</p>
+          </article>
+        </section>
+
+        <!-- Grid 2 Kolom Flush -->
+        <div class="content-grid">
+          <!-- Kolom Kiri: Simulasi Logika Dinamis & Jadwal Mingguan -->
+          <div class="primary-column">
+            <section class="panel" aria-labelledby="heading-simulasi">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-simulasi" class="panel-title">Simulasi Logika Dinamis Rutinitas</h2>
+                  <p class="panel-subtitle">Pilih skenario di bawah untuk melihat perhitungan mundur otomatis (murni CSS)</p>
+                </div>
+                <span class="badge badge-info">Interaktif</span>
+              </div>
+
+              <div class="page-tabs">
+                <input type="radio" name="skenario" id="sc-normal" class="tab-radio" checked>
+                <input type="radio" name="skenario" id="sc-kosong-pertama" class="tab-radio">
+                <input type="radio" name="skenario" id="sc-libur" class="tab-radio">
+
+                <div class="tab-bar" role="tablist" aria-label="Pilihan skenario jadwal kelas">
+                  <label for="sc-normal" class="tab-label" role="tab">Normal (Kelas 08:00)</label>
+                  <label for="sc-kosong-pertama" class="tab-label" role="tab">Kelas 08:00 Kosong (&rarr; 10:30)</label>
+                  <label for="sc-libur" class="tab-label" role="tab">Semua Kelas Kosong</label>
+                </div>
+
+                <div class="tab-panels">
+                  <!-- Skenario 1: Normal 08:00 -->
+                  <div id="panel-sc-normal" class="tab-panel" role="tabpanel">
+                    <div class="timeline-list" role="list">
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check" checked>
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">22:00 (H-1)</span>
+                            <span class="timeline-offset mono">T - 10 jam</span>
+                          </div>
+                          <strong class="timeline-title">Batas Maksimal Mulai Tidur</strong>
+                          <span class="timeline-desc">Durasi tidur minimal 6 jam sebelum bangun pukul 04:00</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check" checked>
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">04:00</span>
+                            <span class="timeline-offset mono">T - 4 jam</span>
+                          </div>
+                          <strong class="timeline-title">Bangun &amp; Makan</strong>
+                          <span class="timeline-desc">Alokasi 1 jam untuk sarapan sebelum mandi</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check" checked>
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">05:00</span>
+                            <span class="timeline-offset mono">T - 3 jam</span>
+                          </div>
+                          <strong class="timeline-title">Mandi</strong>
+                          <span class="timeline-desc">Alokasi 1 jam sebelum persiapan berangkat</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check" checked>
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">06:00</span>
+                            <span class="timeline-offset mono">T - 2 jam</span>
+                          </div>
+                          <strong class="timeline-title">Persiapan Berangkat Kuliah</strong>
+                          <span class="timeline-desc">Alokasi 1 jam: berpakaian, cek tas, laptop, kartu KMT</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item is-highlight" role="listitem">
+                        <input type="checkbox" class="timeline-check" checked>
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">07:00</span>
+                            <span class="timeline-offset mono">T - 1 jam</span>
+                          </div>
+                          <strong class="timeline-title">Berangkat dari Rumah Naik Commuter Line</strong>
+                          <span class="timeline-desc">Estimasi perjalanan rumah &ndash; kampus 1 jam</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item is-current" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">08:00</span>
+                            <span class="timeline-offset mono">T (Target)</span>
+                          </div>
+                          <strong class="timeline-title">Tiba di Gedung Kampus &amp; Siap Absen</strong>
+                          <span class="timeline-desc">Algoritma &amp; Pemrograman &mdash; Gedung Fasilkom R.302</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Skenario 2: Kelas Pertama Kosong -> Bergeser ke 10:30 -->
+                  <div id="panel-sc-kosong-pertama" class="tab-panel" role="tabpanel">
+                    <div class="timeline-list" role="list">
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">00:30</span>
+                            <span class="timeline-offset mono">T - 10 jam</span>
+                          </div>
+                          <strong class="timeline-title">Batas Maksimal Mulai Tidur (Dihitung Ulang)</strong>
+                          <span class="timeline-desc">Minimal 6 jam tidur menuju bangun pukul 06:30</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">06:30</span>
+                            <span class="timeline-offset mono">T - 4 jam</span>
+                          </div>
+                          <strong class="timeline-title">Bangun &amp; Makan</strong>
+                          <span class="timeline-desc">Durasi 1 jam sebelum mandi</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">07:30</span>
+                            <span class="timeline-offset mono">T - 3 jam</span>
+                          </div>
+                          <strong class="timeline-title">Mandi</strong>
+                          <span class="timeline-desc">Durasi 1 jam sebelum persiapan</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">08:30</span>
+                            <span class="timeline-offset mono">T - 2 jam</span>
+                          </div>
+                          <strong class="timeline-title">Persiapan Berangkat Kuliah</strong>
+                          <span class="timeline-desc">Durasi 1 jam sebelum naik KRL</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item is-highlight" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">09:30</span>
+                            <span class="timeline-offset mono">T - 1 jam</span>
+                          </div>
+                          <strong class="timeline-title">Berangkat Naik Commuter Line (KRL)</strong>
+                          <span class="timeline-desc">Perjalanan 1 jam menuju Gedung Teknik</span>
+                        </div>
+                      </label>
+                      <label class="timeline-item is-current" role="listitem">
+                        <input type="checkbox" class="timeline-check">
+                        <span class="timeline-box" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                          <div class="timeline-top">
+                            <span class="timeline-time mono">10:30</span>
+                            <span class="timeline-offset mono">T (Baru)</span>
+                          </div>
+                          <strong class="timeline-title">Tiba di Kampus &mdash; Basis Data Lanjut</strong>
+                          <span class="timeline-desc">Kelas 08:00 berstatus Kelas Kosong sehingga acuan bergeser ke 10:30</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Skenario 3: Semua Kelas Kosong -->
+                  <div id="panel-sc-libur" class="tab-panel" role="tabpanel">
+                    <div class="empty-state-box">
+                      <span class="badge badge-neutral">Rutinitas Dinonaktifkan</span>
+                      <h3 class="empty-state-title">Tidak Ada Kelas Aktif Hari Ini</h3>
+                      <p class="empty-state-desc">
+                        Seluruh sesi kuliah hari ini berstatus <strong>Kelas Kosong / Ditiadakan</strong>. Jadwal bangun, persiapan, dan keberangkatan Commuter Line otomatis dinonaktifkan tanpa memengaruhi persentase kehadiran.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Ringkasan Keberangkatan Mingguan -->
+            <section class="panel" aria-labelledby="heading-mingguan">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-mingguan" class="panel-title">Ringkasan Jadwal Mundur Mingguan</h2>
+                  <p class="panel-subtitle">Dihitung otomatis dari kelas paling awal per hari pada tabel jadwal master</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Hari</th>
+                      <th>Kelas Pertama</th>
+                      <th>Tidur H-1</th>
+                      <th>Bangun</th>
+                      <th>Naik KRL</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Senin</strong></td>
+                      <td>Algoritma &amp; Pemrograman (<span class="mono">08:00</span>)</td>
+                      <td class="mono">22:00</td>
+                      <td class="mono">04:00</td>
+                      <td class="mono"><strong>07:00</strong></td>
+                      <td><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Selasa</strong></td>
+                      <td>Tidak ada kelas reguler</td>
+                      <td class="mono">&mdash;</td>
+                      <td class="mono">&mdash;</td>
+                      <td class="mono">&mdash;</td>
+                      <td><span class="badge badge-neutral">Nonaktif</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Rabu</strong></td>
+                      <td>Jaringan Komputer (<span class="mono">09:00</span>)</td>
+                      <td class="mono">23:00</td>
+                      <td class="mono">05:00</td>
+                      <td class="mono"><strong>08:00</strong></td>
+                      <td><span class="badge badge-info">Terjadwal</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Kamis</strong></td>
+                      <td>Algoritma &amp; Pemrograman Lab (<span class="mono">10:30</span>)</td>
+                      <td class="mono">00:30</td>
+                      <td class="mono">06:30</td>
+                      <td class="mono"><strong>09:30</strong></td>
+                      <td><span class="badge badge-info">Terjadwal</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Jumat</strong></td>
+                      <td>Basis Data Lanjut Lab (<span class="mono">13:00</span>)</td>
+                      <td class="mono">03:00</td>
+                      <td class="mono">09:00</td>
+                      <td class="mono"><strong>12:00</strong></td>
+                      <td><span class="badge badge-info">Terjadwal</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Kolom Kanan: Rumus Reverse-Time & Checklist KRL -->
+          <div class="secondary-column">
+            <section class="panel" aria-labelledby="heading-aturan">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-aturan" class="panel-title">Aturan Perhitungan Mundur</h2>
+                  <p class="panel-subtitle">Standar durasi komuter berdasarkan jam mulai kelas pertama (T)</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Offset</th>
+                      <th>Tahapan Rutinitas</th>
+                      <th>Durasi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono"><strong>T - 10 jam</strong></td>
+                      <td>Batas Maksimal Mulai Tidur</td>
+                      <td class="mono">6 jam</td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>T - 4 jam</strong></td>
+                      <td>Bangun &amp; Makan</td>
+                      <td class="mono">1 jam</td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>T - 3 jam</strong></td>
+                      <td>Mandi</td>
+                      <td class="mono">1 jam</td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>T - 2 jam</strong></td>
+                      <td>Persiapan Berangkat Kuliah</td>
+                      <td class="mono">1 jam</td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>T - 1 jam</strong></td>
+                      <td>Berangkat Naik Commuter Line (KRL)</td>
+                      <td class="mono">1 jam</td>
+                    </tr>
+                    <tr>
+                      <td class="mono"><strong>T</strong></td>
+                      <td>Tiba di Kampus &amp; Siap Absen</td>
+                      <td class="mono">Target</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="heading-krl">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-krl" class="panel-title">Checklist Perlengkapan KRL</h2>
+                  <p class="panel-subtitle">Centang sebelum berangkat pukul 07:00 WIB</p>
+                </div>
+                <span class="badge badge-info">Persiapan</span>
+              </div>
+
+              <div class="timeline-list" role="list">
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <strong class="timeline-title">Kartu Multi Trip (KMT) / E-Money</strong>
+                    <span class="timeline-desc">Saldo aman untuk tap PP St. Depok &ndash; St. UI (Rp 7.000)</span>
+                  </div>
+                </label>
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <strong class="timeline-title">Baterai HP &ge; 80% &amp; GPS Siap</strong>
+                    <span class="timeline-desc">Dibutuhkan untuk validasi geofencing &amp; swafoto presensi</span>
+                  </div>
+                </label>
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check">
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <strong class="timeline-title">Laptop, Charger &amp; Materi Kuliah</strong>
+                    <span class="timeline-desc">Algoritma &amp; Pemrograman + Basis Data Lanjut</span>
+                  </div>
+                </label>
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check">
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <strong class="timeline-title">Botol Minum &amp; Payung Lipat</strong>
+                    <span class="timeline-desc">Antisipasi hujan sore saat pulang naik KRL</span>
+                  </div>
+                </label>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Mobile -->
+  <nav class="bottom-nav" aria-label="Navigasi bawah mobile">
+    <a href="index.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="rutinitas.html" class="bottom-nav-item is-active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </svg>
+      <span>Rutinitas</span>
+    </a>
+    <a href="jadwal.html#modal-absen" class="bottom-nav-fab" aria-label="Absen Hadir GPS dan Selfie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+    </a>
+    <a href="jadwal.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="17" rx="2"/>
+        <path d="M8 2v4M16 2v4M3 10h18"/>
+      </svg>
+      <span>Jadwal</span>
+    </a>
+    <a href="pengeluaran.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M2 10h20"/>
+      </svg>
+      <span>Keuangan</span>
+    </a>
+  </nav>
+</body>
+</html>

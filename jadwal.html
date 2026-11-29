@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="KampusKu — Jadwal Kuliah Master, Kelas Pengganti, Validasi Geofencing Haversine, dan Swafoto Presensi Real-Time.">
+  <title>Jadwal &amp; Absensi — KampusKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <!-- Navigasi Samping (Desktop) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/>
+            <rect x="3" y="11" width="18" height="7" rx="2"/>
+            <path d="M7 18l-1.5 2.5"/>
+            <path d="M17 18l1.5 2.5"/>
+            <circle cx="7.5" cy="14.5" r="1"/>
+            <circle cx="16.5" cy="14.5" r="1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">KampusKu</span>
+          <span class="brand-tag">PWA Komuter v1.0</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="index.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+        <a href="rutinitas.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Rutinitas KRL</span>
+        </a>
+        <a href="jadwal.html" class="side-nav-link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2"/>
+            <path d="M8 2v4M16 2v4M3 10h18"/>
+          </svg>
+          <span>Jadwal &amp; Absensi</span>
+        </a>
+        <a href="kehadiran.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Rekap Kehadiran</span>
+        </a>
+        <a href="pengeluaran.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M16 12h.01"/>
+            <path d="M2 10h20"/>
+          </svg>
+          <span>Pengeluaran</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="sidebar-card-label">Validasi Geofencing</p>
+        <div class="sensor-row">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span>Posisi Saat Ini</span>
+          <span class="mono">42 m</span>
+        </div>
+        <div class="sensor-row">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span>Radius Default</span>
+          <span class="mono">100 m</span>
+        </div>
+        <p class="sidebar-card-hint">
+          Koordinat pengguna: <span class="mono">-6.3642, 106.8284</span> (Haversine aktif).
+        </p>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-area" id="top">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <span class="mobile-brand-badge" aria-hidden="true">K</span>
+            <span class="mobile-brand-name">KampusKu</span>
+          </div>
+          <div>
+            <p class="eyebrow">Modul 1 &amp; 2 (SCH-01, SCH-03, SCH-04, ATT-01&ndash;03)</p>
+            <h1 class="page-title">Jadwal Kuliah &amp; Presensi Mandiri</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="#modal-pengganti" class="btn btn-outline">+ Kelas Pengganti</a>
+          <a href="#modal-jadwal-master" class="btn btn-primary">+ Jadwal Master</a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="dashboard">
+        <!-- KPI Strip -->
+        <section class="kpi-grid" aria-label="Ringkasan jadwal dan geofencing">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Jadwal Master</span>
+              <span class="badge badge-info">courses</span>
+            </div>
+            <p class="kpi-value mono">4 Matkul</p>
+            <p class="kpi-sub">6 pertemuan reguler per minggu</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Sesi Hari Ini</span>
+              <span class="badge badge-success">30 Nov</span>
+            </div>
+            <p class="kpi-value mono">4 Sesi</p>
+            <p class="kpi-sub">1 siap absen, 1 pengganti, 1 kosong</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Jarak ke Fasilkom</span>
+              <span class="badge badge-success">Valid</span>
+            </div>
+            <p class="kpi-value mono">42 m</p>
+            <p class="kpi-sub">Di bawah ambang batas 100 m</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Bukti Swafoto</span>
+              <span class="badge badge-neutral">Watermarked</span>
+            </div>
+            <p class="kpi-value mono">28 Foto</p>
+            <p class="kpi-sub">Kamera langsung tanpa unggah galeri</p>
+          </article>
+        </section>
+
+        <!-- Pure-CSS Tabs Utama -->
+        <section class="page-tabs" aria-label="Navigasi bagian jadwal dan presensi">
+          <input type="radio" name="jadwal-tab" id="tab-sesi" class="tab-radio" checked>
+          <input type="radio" name="jadwal-tab" id="tab-master" class="tab-radio">
+          <input type="radio" name="jadwal-tab" id="tab-bukti" class="tab-radio">
+
+          <div class="tab-bar" role="tablist">
+            <label for="tab-sesi" class="tab-label" role="tab">Sesi Hari Ini &amp; Geofencing</label>
+            <label for="tab-master" class="tab-label" role="tab">Jadwal Master Mingguan (SCH-01)</label>
+            <label for="tab-bukti" class="tab-label" role="tab">Log Bukti Swafoto (ATT-02)</label>
+          </div>
+
+          <div class="tab-panels">
+            <!-- TAB 1: Sesi Hari Ini & Geofencing -->
+            <div id="panel-tab-sesi" class="tab-panel" role="tabpanel">
+              <div class="content-grid">
+                <div class="primary-column">
+                  <section class="panel" id="sesi-hari-ini" aria-labelledby="heading-sesi">
+                    <div class="panel-header">
+                      <div>
+                        <h2 id="heading-sesi" class="panel-title">Daftar Sesi &mdash; Senin, 30 November 2026</h2>
+                        <p class="panel-subtitle">Tombol Absen Hadir aktif otomatis hanya saat jarak Haversine &le; 100 meter</p>
+                      </div>
+                      <a href="#modal-pengganti" class="btn btn-outline btn-sm">+ Kelas Pengganti</a>
+                    </div>
+
+                    <div class="session-list">
+                      <article class="session-card session-ready">
+                        <div class="session-time-col">
+                          <span class="session-time mono">08:00</span>
+                          <span class="session-time-end mono">10:00</span>
+                          <span class="session-line" aria-hidden="true"></span>
+                        </div>
+                        <div class="session-body">
+                          <div class="session-top">
+                            <div>
+                              <div class="session-badges">
+                                <span class="badge badge-success">Dalam Radius &bull; 42 m</span>
+                                <span class="badge badge-info">Kelas Pertama</span>
+                              </div>
+                              <h3 class="session-title">Algoritma &amp; Pemrograman</h3>
+                            </div>
+                            <span class="status-tag status-scheduled">scheduled</span>
+                          </div>
+                          <p class="session-meta">
+                            <span>Gedung Fasilkom, R.302</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <span class="mono">-6.3645, 106.8286 (r = 100 m)</span>
+                          </p>
+                          <div class="session-actions">
+                            <a href="#modal-absen" class="btn btn-success btn-sm">Absen Hadir (GPS + Selfie)</a>
+                            <a href="#modal-status-izin" class="btn btn-ghost btn-sm">Izin / Sakit</a>
+                            <a href="#modal-kelas-kosong" class="btn btn-ghost btn-sm">Tandai Kelas Kosong</a>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="session-card">
+                        <div class="session-time-col">
+                          <span class="session-time mono">10:30</span>
+                          <span class="session-time-end mono">12:30</span>
+                          <span class="session-line" aria-hidden="true"></span>
+                        </div>
+                        <div class="session-body">
+                          <div class="session-top">
+                            <div>
+                              <div class="session-badges">
+                                <span class="badge badge-danger">Di Luar Radius &bull; 380 m</span>
+                              </div>
+                              <h3 class="session-title">Basis Data Lanjut</h3>
+                            </div>
+                            <span class="status-tag status-scheduled">scheduled</span>
+                          </div>
+                          <p class="session-meta">
+                            <span>Gedung Teknik, Lab 204</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <span class="mono">-6.3612, 106.8261 (r = 100 m)</span>
+                          </p>
+                          <div class="session-actions">
+                            <button type="button" class="btn btn-disabled btn-sm" disabled>Absen Terkunci (&gt; 100 m)</button>
+                            <a href="#modal-status-izin" class="btn btn-ghost btn-sm">Izin / Sakit</a>
+                            <a href="#modal-kelas-kosong" class="btn btn-ghost btn-sm">Kelas Kosong</a>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="session-card session-replacement">
+                        <div class="session-time-col">
+                          <span class="session-time mono">13:30</span>
+                          <span class="session-time-end mono">15:30</span>
+                          <span class="session-line" aria-hidden="true"></span>
+                        </div>
+                        <div class="session-body">
+                          <div class="session-top">
+                            <div>
+                              <div class="session-badges">
+                                <span class="badge badge-purple">Kelas Pengganti (is_replacement)</span>
+                              </div>
+                              <h3 class="session-title">Jaringan Komputer</h3>
+                            </div>
+                            <span class="status-tag status-scheduled">scheduled</span>
+                          </div>
+                          <p class="session-meta">
+                            <span>Gedung Sains, R.105</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <span class="mono">-6.3670, 106.8240 (jarak 510 m)</span>
+                          </p>
+                          <div class="session-actions">
+                            <button type="button" class="btn btn-disabled btn-sm" disabled>Absen Terkunci (&gt; 100 m)</button>
+                            <a href="#modal-kelas-kosong" class="btn btn-ghost btn-sm">Kelas Kosong</a>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="session-card session-empty">
+                        <div class="session-time-col">
+                          <span class="session-time mono">16:00</span>
+                          <span class="session-time-end mono">17:30</span>
+                        </div>
+                        <div class="session-body">
+                          <div class="session-top">
+                            <div>
+                              <div class="session-badges">
+                                <span class="badge badge-neutral">Kelas Kosong &bull; Ditiadakan Dosen</span>
+                              </div>
+                              <h3 class="session-title">Etika Profesi TI</h3>
+                            </div>
+                            <span class="status-tag status-empty">empty_class</span>
+                          </div>
+                          <p class="session-meta">
+                            <span>Gedung Auditorium B</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <span>Netral: tidak wajib absen &amp; tidak mengurangi persentase</span>
+                          </p>
+                        </div>
+                      </article>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="secondary-column">
+                  <section class="panel" aria-labelledby="heading-geo">
+                    <div class="panel-header">
+                      <div>
+                        <h2 id="heading-geo" class="panel-title">Status Geofencing Real-Time</h2>
+                        <p class="panel-subtitle">HTML5 Geolocation API (enableHighAccuracy: true)</p>
+                      </div>
+                      <span class="badge badge-success">±8 m</span>
+                    </div>
+
+                    <div class="map-preview" role="img" aria-label="Visualisasi radius geofencing 100 meter di sekitar Gedung Fasilkom">
+                      <div class="map-radius">
+                        <div class="map-pin" title="Gedung Fasilkom R.302"></div>
+                      </div>
+                      <span class="map-caption mono">Anda: -6.3642, 106.8284 &bull; Jarak 42 m / 100 m</span>
+                    </div>
+
+                    <div class="formula-box" style="margin-top: 12px;">
+                      <span class="formula-eq mono">d = 2r &middot; arcsin(&radic;(sin&sup2;(&Delta;&phi;/2) + cos(&phi;&sub1;)cos(&phi;&sub2;)sin&sup2;(&Delta;&lambda;/2)))</span>
+                      <span class="formula-note">
+                        Rumus <strong>Haversine</strong> menghitung jarak langsung dalam meter antara koordinat perangkat pengguna dan titik gedung mata kuliah.
+                      </span>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: Jadwal Master Mingguan (SCH-01) -->
+            <div id="panel-tab-master" class="tab-panel" role="tabpanel">
+              <section class="panel" aria-labelledby="heading-master">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-master" class="panel-title">Jadwal Kuliah Master Mingguan (Tabel courses)</h2>
+                    <p class="panel-subtitle">Basis perhitungan rutin mingguan &amp; titik koordinat gedung geofencing</p>
+                  </div>
+                  <a href="#modal-jadwal-master" class="btn btn-primary btn-sm">+ Tambah Mata Kuliah</a>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Mata Kuliah</th>
+                        <th>Hari</th>
+                        <th>Jam</th>
+                        <th>Gedung / Ruangan</th>
+                        <th>Koordinat GPS (Lat, Lng)</th>
+                        <th>Radius</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Algoritma &amp; Pemrograman</strong></td>
+                        <td>Senin</td>
+                        <td class="mono">08:00 &ndash; 10:00</td>
+                        <td>Gedung Fasilkom, R.302</td>
+                        <td class="mono">-6.3645, 106.8286</td>
+                        <td class="mono">100 m</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Basis Data Lanjut</strong></td>
+                        <td>Senin</td>
+                        <td class="mono">10:30 &ndash; 12:30</td>
+                        <td>Gedung Teknik, Lab 204</td>
+                        <td class="mono">-6.3612, 106.8261</td>
+                        <td class="mono">100 m</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Etika Profesi TI</strong></td>
+                        <td>Senin</td>
+                        <td class="mono">16:00 &ndash; 17:30</td>
+                        <td>Gedung Auditorium B</td>
+                        <td class="mono">-6.3631, 106.8302</td>
+                        <td class="mono">100 m</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Jaringan Komputer</strong></td>
+                        <td>Rabu</td>
+                        <td class="mono">09:00 &ndash; 11:00</td>
+                        <td>Gedung Sains, R.105</td>
+                        <td class="mono">-6.3670, 106.8240</td>
+                        <td class="mono">100 m</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Algoritma &amp; Pemrograman (Lab)</strong></td>
+                        <td>Kamis</td>
+                        <td class="mono">10:30 &ndash; 12:30</td>
+                        <td>Gedung Fasilkom, Lab 101</td>
+                        <td class="mono">-6.3645, 106.8286</td>
+                        <td class="mono">100 m</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Basis Data Lanjut (Lab)</strong></td>
+                        <td>Jumat</td>
+                        <td class="mono">13:00 &ndash; 15:00</td>
+                        <td>Gedung Teknik, Lab 204</td>
+                        <td class="mono">-6.3612, 106.8261</td>
+                        <td class="mono">100 m</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- TAB 3: Log Bukti Swafoto (ATT-02) -->
+            <div id="panel-tab-bukti" class="tab-panel" role="tabpanel">
+              <section class="panel" aria-labelledby="heading-bukti">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-bukti" class="panel-title">Arsip Bukti Swafoto Presensi (Real-Time Watermark)</h2>
+                    <p class="panel-subtitle">Tersimpan aman dengan metadata tanggal, jam, mata kuliah, dan koordinat GPS</p>
+                  </div>
+                  <span class="badge badge-success">Terverifikasi GPS</span>
+                </div>
+
+                <div class="proof-grid">
+                  <article class="proof-card">
+                    <div class="proof-thumb">
+                      <span class="badge badge-success" style="width: fit-content;">Hadir &bull; 31 m</span>
+                      <div class="proof-wm mono">27 Nov 2026 &bull; 12:57 WIB<br>Basis Data Lanjut (Lab) &bull; -6.3613, 106.8260</div>
+                    </div>
+                    <div class="proof-body">
+                      <h3 class="proof-title">Basis Data Lanjut (Lab)</h3>
+                      <p class="proof-meta">Gedung Teknik, Lab 204 &bull; Check-in tepat waktu</p>
+                    </div>
+                  </article>
+
+                  <article class="proof-card">
+                    <div class="proof-thumb">
+                      <span class="badge badge-success" style="width: fit-content;">Hadir &bull; 19 m</span>
+                      <div class="proof-wm mono">26 Nov 2026 &bull; 10:25 WIB<br>Algoritma &amp; Pemrograman &bull; -6.3644, 106.8285</div>
+                    </div>
+                    <div class="proof-body">
+                      <h3 class="proof-title">Algoritma &amp; Pemrograman (Lab)</h3>
+                      <p class="proof-meta">Gedung Fasilkom, Lab 101 &bull; Check-in tepat waktu</p>
+                    </div>
+                  </article>
+
+                  <article class="proof-card">
+                    <div class="proof-thumb">
+                      <span class="badge badge-success" style="width: fit-content;">Hadir &bull; 48 m</span>
+                      <div class="proof-wm mono">25 Nov 2026 &bull; 08:54 WIB<br>Jaringan Komputer &bull; -6.3668, 106.8242</div>
+                    </div>
+                    <div class="proof-body">
+                      <h3 class="proof-title">Jaringan Komputer</h3>
+                      <p class="proof-meta">Gedung Sains, R.105 &bull; Check-in tepat waktu</p>
+                    </div>
+                  </article>
+
+                  <article class="proof-card">
+                    <div class="proof-thumb">
+                      <span class="badge badge-success" style="width: fit-content;">Hadir &bull; 27 m</span>
+                      <div class="proof-wm mono">23 Nov 2026 &bull; 07:55 WIB<br>Algoritma &amp; Pemrograman &bull; -6.3645, 106.8285</div>
+                    </div>
+                    <div class="proof-body">
+                      <h3 class="proof-title">Algoritma &amp; Pemrograman</h3>
+                      <p class="proof-meta">Gedung Fasilkom, R.302 &bull; Check-in tepat waktu</p>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Mobile -->
+  <nav class="bottom-nav" aria-label="Navigasi bawah mobile">
+    <a href="index.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="rutinitas.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </svg>
+      <span>Rutinitas</span>
+    </a>
+    <a href="#modal-absen" class="bottom-nav-fab" aria-label="Absen Hadir GPS dan Selfie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+    </a>
+    <a href="jadwal.html" class="bottom-nav-item is-active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="17" rx="2"/>
+        <path d="M8 2v4M16 2v4M3 10h18"/>
+      </svg>
+      <span>Jadwal</span>
+    </a>
+    <a href="pengeluaran.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M2 10h20"/>
+      </svg>
+      <span>Keuangan</span>
+    </a>
+  </nav>
+
+  <!-- Modal #1: Input Jadwal Master (SCH-01) -->
+  <div id="modal-jadwal-master" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-master-title">
+    <a href="#top" class="modal-dismiss" aria-label="Tutup form jadwal master"></a>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-info">SCH-01 &bull; Tabel courses</span>
+          <h2 id="modal-master-title" class="modal-title">Input Jadwal Kuliah Master</h2>
+        </div>
+        <a href="#top" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+
+      <form class="form-stack" action="#top">
+        <label class="field">
+          <span class="field-label">Nama Mata Kuliah</span>
+          <input type="text" placeholder="Contoh: Rekayasa Perangkat Lunak" required>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Hari Kuliah</span>
+            <select>
+              <option>1 - Senin</option>
+              <option>2 - Selasa</option>
+              <option>3 - Rabu</option>
+              <option>4 - Kamis</option>
+              <option>5 - Jumat</option>
+              <option>6 - Sabtu</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Radius Absen (meter)</span>
+            <input type="number" value="100" min="20" max="500">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Jam Mulai</span>
+            <input type="time" value="08:00">
+          </label>
+          <label class="field">
+            <span class="field-label">Jam Selesai</span>
+            <input type="time" value="10:00">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Nama Gedung / Ruangan</span>
+          <input type="text" placeholder="Contoh: Gedung Fasilkom, R.302">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Latitude Gedung</span>
+            <input type="text" class="mono" value="-6.3645">
+          </label>
+          <label class="field">
+            <span class="field-label">Longitude Gedung</span>
+            <input type="text" class="mono" value="106.8286">
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <a href="#top" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan Jadwal Master</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal #2: Presensi GPS + Selfie (ATT-01 & ATT-02) -->
+  <div id="modal-absen" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-absen-title">
+    <a href="#sesi-hari-ini" class="modal-dismiss" aria-label="Tutup jendela presensi"></a>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-success">GPS Tervalidasi &bull; 42 m &le; 100 m</span>
+          <h2 id="modal-absen-title" class="modal-title">Presensi Mandiri (Swafoto Live)</h2>
+        </div>
+        <a href="#sesi-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+
+      <div class="camera-preview">
+        <div class="camera-frame">
+          <div class="face-guide" aria-hidden="true"></div>
+          <span class="camera-live-pill">LIVE &bull; KAMERA DEPAN</span>
+          <div class="camera-watermark mono">
+            <span>30 Nov 2026 &bull; 07:56:14 WIB</span>
+            <span>Algoritma &amp; Pemrograman &mdash; Fasilkom R.302</span>
+            <span>GPS: -6.3645, 106.8286 (Jarak 42 m)</span>
+          </div>
+        </div>
+        <p class="camera-note">
+          Unggah file dari galeri dinonaktifkan. Swafoto diambil langsung dari kamera depan (getUserMedia).
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#sesi-hari-ini" class="btn btn-outline">Batal</a>
+        <a href="#sesi-hari-ini" class="btn btn-success">Ambil Swafoto &amp; Konfirmasi Hadir</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal #3: Tambah Kelas Pengganti (SCH-04) -->
+  <div id="modal-pengganti" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-rep-title">
+    <a href="#sesi-hari-ini" class="modal-dismiss" aria-label="Tutup form kelas pengganti"></a>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-purple">SCH-04 &bull; Insidental</span>
+          <h2 id="modal-rep-title" class="modal-title">Tambah Kelas Pengganti</h2>
+        </div>
+        <a href="#sesi-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+
+      <form class="form-stack" action="#sesi-hari-ini">
+        <label class="field">
+          <span class="field-label">Mata Kuliah</span>
+          <select>
+            <option>Algoritma &amp; Pemrograman</option>
+            <option>Basis Data Lanjut</option>
+            <option>Jaringan Komputer</option>
+            <option>Etika Profesi TI</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Tanggal Pengganti</span>
+            <input type="date" value="2026-12-02">
+          </label>
+          <label class="field">
+            <span class="field-label">Gedung / Ruangan</span>
+            <input type="text" placeholder="Gedung Sains R.105">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Jam Mulai</span>
+            <input type="time" value="13:30">
+          </label>
+          <label class="field">
+            <span class="field-label">Jam Selesai</span>
+            <input type="time" value="15:30">
+          </label>
+        </div>
+        <div class="modal-footer">
+          <a href="#sesi-hari-ini" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Tambahkan Sesi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal #4: Kelas Kosong (SCH-03) -->
+  <div id="modal-kelas-kosong" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-empty-title">
+    <a href="#sesi-hari-ini" class="modal-dismiss" aria-label="Tutup konfirmasi kelas kosong"></a>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-neutral">SCH-03 &bull; Netral</span>
+          <h2 id="modal-empty-title" class="modal-title">Tandai Sebagai Kelas Kosong?</h2>
+        </div>
+        <a href="#sesi-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <p class="modal-body-text">
+        Sesi ini tidak mewajibkan presensi, tidak dihitung bolos, dan tidak mengurangi persentase kehadiran.
+      </p>
+      <div class="modal-footer">
+        <a href="#sesi-hari-ini" class="btn btn-outline">Batal</a>
+        <a href="#sesi-hari-ini" class="btn btn-primary">Konfirmasi Kelas Kosong</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal #5: Izin / Sakit (ATT-03) -->
+  <div id="modal-status-izin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-izin-title">
+    <a href="#sesi-hari-ini" class="modal-dismiss" aria-label="Tutup form izin"></a>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-warning">ATT-03 &bull; Izin / Sakit</span>
+          <h2 id="modal-izin-title" class="modal-title">Catat Status Izin / Sakit</h2>
+        </div>
+        <a href="#sesi-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <form class="form-stack" action="#sesi-hari-ini">
+        <label class="field">
+          <span class="field-label">Keterangan (Opsional)</span>
+          <textarea rows="3" placeholder="Misal: Surat dokter / keperluan keluarga"></textarea>
+        </label>
+        <div class="modal-footer">
+          <a href="#sesi-hari-ini" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

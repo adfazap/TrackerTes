@@ -4,3 +4,7 @@ export * from "./session";
 export * from "./account";
 export * from "./verification";
 export * from "./notes";
+export * from "./courses";
+export * from "./class-sessions";
+export * from "./expenses";
+export * from "./routine-checks";

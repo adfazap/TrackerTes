@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="KampusKu — Manajemen Jadwal Kuliah, Rutinitas KRL Otomatis, Presensi GPS & Selfie, dan Pencatat Pengeluaran Harian Mahasiswa.">
+  <title>KampusKu — Beranda Mahasiswa Komuter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <!-- Navigasi Samping (Desktop) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/>
+            <rect x="3" y="11" width="18" height="7" rx="2"/>
+            <path d="M7 18l-1.5 2.5"/>
+            <path d="M17 18l1.5 2.5"/>
+            <circle cx="7.5" cy="14.5" r="1"/>
+            <circle cx="16.5" cy="14.5" r="1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">KampusKu</span>
+          <span class="brand-tag">PWA Komuter v1.0</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="index.html" class="side-nav-link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+        <a href="rutinitas.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Rutinitas KRL</span>
+        </a>
+        <a href="jadwal.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2"/>
+            <path d="M8 2v4M16 2v4M3 10h18"/>
+          </svg>
+          <span>Jadwal &amp; Absensi</span>
+        </a>
+        <a href="kehadiran.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Rekap Kehadiran</span>
+        </a>
+        <a href="pengeluaran.html" class="side-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M16 12h.01"/>
+            <path d="M2 10h20"/>
+          </svg>
+          <span>Pengeluaran</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="sidebar-card-label">Status Sensor Perangkat</p>
+        <div class="sensor-row">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span>GPS High-Accuracy</span>
+          <span class="mono">±8 m</span>
+        </div>
+        <div class="sensor-row">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span>Kamera Depan</span>
+          <span class="mono">Siap</span>
+        </div>
+        <p class="sidebar-card-hint">
+          Radius geofencing aktif: <strong>&le; 100 meter</strong> dari titik koordinat gedung kuliah.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="main-area" id="beranda">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <span class="mobile-brand-badge" aria-hidden="true">K</span>
+            <span class="mobile-brand-name">KampusKu</span>
+          </div>
+          <div>
+            <p class="eyebrow">Senin, 30 November 2026 &bull; Semester Ganjil</p>
+            <h1 class="page-title">Selamat pagi, mahasiswa komuter</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="gps-pill" title="HTML5 Geolocation aktif (enableHighAccuracy: true)">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>GPS Aktif &bull; 42 m ke Fasilkom</span>
+          </div>
+          <a href="#modal-pengeluaran" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Catat Pengeluaran</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="dashboard">
+        <!-- Hero Ringkasan Kelas Pertama & Reverse-Time Alert -->
+        <section class="hero-banner" aria-label="Ringkasan keberangkatan dan kelas pertama">
+          <div class="hero-main">
+            <div class="hero-chips">
+              <span class="chip chip-light">Kelas Pertama Aktif</span>
+              <span class="chip chip-glass">Commuter Line &bull; Estimasi 1 Jam</span>
+            </div>
+            <h2 class="hero-title">Algoritma &amp; Pemrograman — <time datetime="08:00">08:00 WIB</time></h2>
+            <p class="hero-meta">
+              Gedung Fasilkom, R.302 &bull; Koordinat <span class="mono">-6.3645, 106.8286</span> &bull; Jarak saat ini <strong>42 meter</strong> (dalam radius absen)
+            </p>
+          </div>
+          <div class="hero-cta-group">
+            <div class="hero-countdown">
+              <span class="hero-countdown-label">Berangkat KRL (T - 1 jam)</span>
+              <span class="hero-countdown-value mono">07:00 WIB</span>
+              <span class="hero-countdown-sub">Batas tidur H-1: 22:00 WIB</span>
+            </div>
+            <a href="#modal-absen" class="btn btn-hero">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span>Absen Hadir (GPS + Selfie)</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Strip KPI Utama -->
+        <section class="kpi-grid" aria-label="Ringkasan metrik harian">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Kehadiran Semester</span>
+              <span class="badge badge-success">Aman</span>
+            </div>
+            <p class="kpi-value mono">93,3%</p>
+            <p class="kpi-sub">28 Hadir &bull; 1 Izin &bull; 1 Bolos &bull; 2 Kelas Kosong</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Kelas Hari Ini</span>
+              <span class="badge badge-info">3 Aktif</span>
+            </div>
+            <p class="kpi-value mono">4 Sesi</p>
+            <p class="kpi-sub">1 dalam radius, 1 pengganti, 1 kelas kosong</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Pengeluaran Hari Ini</span>
+              <span class="badge badge-neutral">4 Transaksi</span>
+            </div>
+            <p class="kpi-value mono">Rp 42.500</p>
+            <p class="kpi-sub">KRL, ojek online, sarapan, print tugas</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Total Bulan Nov 2026</span>
+              <span class="badge badge-warning">Makan 44%</span>
+            </div>
+            <p class="kpi-value mono">Rp 845.000</p>
+            <p class="kpi-sub">Transport 36% &bull; Kuliah 12% &bull; Lainnya 8%</p>
+          </article>
+        </section>
+
+        <!-- Grid Utama 2 Kolom (Desktop) / 1 Kolom (Mobile) -->
+        <div class="content-grid">
+          <!-- Kolom Kiri: Jadwal Kuliah & Presensi + Rekap Kehadiran -->
+          <div class="primary-column">
+            <!-- Modul 1 & 2: Jadwal Kuliah Hari Ini & Geofencing Attendance -->
+            <section class="panel" id="jadwal-hari-ini" aria-labelledby="heading-jadwal">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-jadwal" class="panel-title">Jadwal Kuliah &amp; Presensi Hari Ini</h2>
+                  <p class="panel-subtitle">Validasi jarak Haversine &le; 100 m + swafoto real-time tanpa galeri</p>
+                </div>
+                <a href="#modal-pengganti" class="btn btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                  <span>Kelas Pengganti</span>
+                </a>
+              </div>
+
+              <div class="session-list">
+                <!-- Sesi 1: Aktif & Dalam Radius -->
+                <article class="session-card session-ready">
+                  <div class="session-time-col">
+                    <span class="session-time mono">08:00</span>
+                    <span class="session-time-end mono">10:00</span>
+                    <span class="session-line" aria-hidden="true"></span>
+                  </div>
+                  <div class="session-body">
+                    <div class="session-top">
+                      <div>
+                        <div class="session-badges">
+                          <span class="badge badge-success">Dalam Radius &bull; 42 m</span>
+                          <span class="badge badge-info">Kelas Pertama</span>
+                        </div>
+                        <h3 class="session-title">Algoritma &amp; Pemrograman</h3>
+                      </div>
+                      <span class="status-tag status-scheduled">Belum Absen</span>
+                    </div>
+                    <p class="session-meta">
+                      <span>Gedung Fasilkom, R.302</span>
+                      <span aria-hidden="true">&bull;</span>
+                      <span class="mono">-6.3645, 106.8286 (maks. 100 m)</span>
+                    </p>
+                    <div class="session-actions">
+                      <a href="#modal-absen" class="btn btn-success btn-sm">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                          <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                        <span>Absen Hadir</span>
+                      </a>
+                      <a href="#modal-status-izin" class="btn btn-ghost btn-sm">Izin / Sakit</a>
+                      <a href="#modal-kelas-kosong" class="btn btn-ghost btn-sm">Tandai Kelas Kosong</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Sesi 2: Di Luar Radius -->
+                <article class="session-card">
+                  <div class="session-time-col">
+                    <span class="session-time mono">10:30</span>
+                    <span class="session-time-end mono">12:30</span>
+                    <span class="session-line" aria-hidden="true"></span>
+                  </div>
+                  <div class="session-body">
+                    <div class="session-top">
+                      <div>
+                        <div class="session-badges">
+                          <span class="badge badge-danger">Di Luar Radius &bull; 380 m</span>
+                        </div>
+                        <h3 class="session-title">Basis Data Lanjut</h3>
+                      </div>
+                      <span class="status-tag status-scheduled">Terjadwal</span>
+                    </div>
+                    <p class="session-meta">
+                      <span>Gedung Teknik, Lab 204</span>
+                      <span aria-hidden="true">&bull;</span>
+                      <span class="mono">-6.3612, 106.8261 (maks. 100 m)</span>
+                    </p>
+                    <div class="session-actions">
+                      <button type="button" class="btn btn-disabled btn-sm" disabled title="Masuk ke radius <= 100 m dari Gedung Teknik untuk mengaktifkan presensi">
+                        <span>Absen Terkunci (&gt; 100 m)</span>
+                      </button>
+                      <a href="#modal-status-izin" class="btn btn-ghost btn-sm">Izin / Sakit</a>
+                      <a href="#modal-kelas-kosong" class="btn btn-ghost btn-sm">Kelas Kosong</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Sesi 3: Kelas Pengganti (SCH-04) -->
+                <article class="session-card session-replacement">
+                  <div class="session-time-col">
+                    <span class="session-time mono">13:30</span>
+                    <span class="session-time-end mono">15:30</span>
+                    <span class="session-line" aria-hidden="true"></span>
+                  </div>
+                  <div class="session-body">
+                    <div class="session-top">
+                      <div>
+                        <div class="session-badges">
+                          <span class="badge badge-purple">Kelas Pengganti</span>
+                          <span class="badge badge-neutral">Insidental &bull; 30 Nov</span>
+                        </div>
+                        <h3 class="session-title">Jaringan Komputer</h3>
+                      </div>
+                      <span class="status-tag status-scheduled">Terjadwal</span>
+                    </div>
+                    <p class="session-meta">
+                      <span>Gedung Sains, R.105</span>
+                      <span aria-hidden="true">&bull;</span>
+                      <span>Tidak mengubah jadwal master mingguan</span>
+                    </p>
+                    <div class="session-actions">
+                      <button type="button" class="btn btn-disabled btn-sm" disabled>
+                        <span>Absen Terkunci (510 m)</span>
+                      </button>
+                      <a href="#modal-kelas-kosong" class="btn btn-ghost btn-sm">Kelas Kosong</a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Sesi 4: Kelas Kosong (SCH-03) -->
+                <article class="session-card session-empty">
+                  <div class="session-time-col">
+                    <span class="session-time mono">16:00</span>
+                    <span class="session-time-end mono">17:30</span>
+                  </div>
+                  <div class="session-body">
+                    <div class="session-top">
+                      <div>
+                        <div class="session-badges">
+                          <span class="badge badge-neutral">Kelas Kosong &bull; Ditiadakan Dosen</span>
+                        </div>
+                        <h3 class="session-title">Etika Profesi TI</h3>
+                      </div>
+                      <span class="status-tag status-empty">Netral</span>
+                    </div>
+                    <p class="session-meta">
+                      <span>Gedung Auditorium B</span>
+                      <span aria-hidden="true">&bull;</span>
+                      <span>Tidak wajib absen &amp; tidak mengurangi persentase kehadiran</span>
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Modul 2 (ATT-04): Kalkulator Persentase Kehadiran per Mata Kuliah -->
+            <section class="panel" id="rekap-kehadiran" aria-labelledby="heading-kehadiran">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-kehadiran" class="panel-title">Persentase Kehadiran per Mata Kuliah</h2>
+                  <p class="panel-subtitle">Rumus: Hadir &divide; (Hadir + Bolos + Izin) &times; 100% &mdash; Kelas kosong bersifat netral</p>
+                </div>
+                <a href="kehadiran.html" class="btn btn-outline btn-sm">Lihat Rekap (93,3%)</a>
+              </div>
+
+              <div class="attendance-grid">
+                <article class="att-item">
+                  <div class="att-head">
+                    <span class="att-course">Algoritma &amp; Pemrograman</span>
+                    <span class="att-percent mono is-high">100%</span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Kehadiran Algoritma dan Pemrograman 100 persen">
+                    <div class="progress-fill is-high" style="width: 100%;"></div>
+                  </div>
+                  <p class="att-detail">8 Hadir &bull; 0 Bolos &bull; 0 Izin</p>
+                </article>
+
+                <article class="att-item">
+                  <div class="att-head">
+                    <span class="att-course">Basis Data Lanjut</span>
+                    <span class="att-percent mono is-good">87,5%</span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Kehadiran Basis Data Lanjut 87,5 persen">
+                    <div class="progress-fill is-good" style="width: 87.5%;"></div>
+                  </div>
+                  <p class="att-detail">7 Hadir &bull; 0 Bolos &bull; 1 Izin/Sakit</p>
+                </article>
+
+                <article class="att-item">
+                  <div class="att-head">
+                    <span class="att-course">Jaringan Komputer</span>
+                    <span class="att-percent mono is-good">87,5%</span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Kehadiran Jaringan Komputer 87,5 persen">
+                    <div class="progress-fill is-warn" style="width: 87.5%;"></div>
+                  </div>
+                  <p class="att-detail">7 Hadir &bull; 1 Bolos &bull; 0 Izin</p>
+                </article>
+
+                <article class="att-item">
+                  <div class="att-head">
+                    <span class="att-course">Etika Profesi TI</span>
+                    <span class="att-percent mono is-high">100%</span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Kehadiran Etika Profesi TI 100 persen">
+                    <div class="progress-fill is-high" style="width: 100%;"></div>
+                  </div>
+                  <p class="att-detail">6 Hadir &bull; 0 Bolos &bull; 2 Kelas Kosong (netral)</p>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <!-- Kolom Kanan: Reverse-Time Routine Timeline & Daily Expense Tracker -->
+          <div class="secondary-column">
+            <!-- Modul 1 (SCH-02): Timeline Rutinitas Otomatis (Reverse-Time Scheduler) -->
+            <section class="panel" id="rutinitas" aria-labelledby="heading-rutinitas">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-rutinitas" class="panel-title">Rutinitas Otomatis</h2>
+                  <p class="panel-subtitle">Hitung mundur dari kelas pertama <strong>08:00 WIB</strong></p>
+                </div>
+                <span class="badge badge-info">Reverse-Time</span>
+              </div>
+
+              <div class="timeline-list" role="list">
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-top">
+                      <span class="timeline-time mono">22:00 (H-1)</span>
+                      <span class="timeline-offset mono">T - 10 jam</span>
+                    </div>
+                    <strong class="timeline-title">Batas Maksimal Mulai Tidur</strong>
+                    <span class="timeline-desc">Minimal durasi tidur 6 jam menuju waktu bangun</span>
+                  </div>
+                </label>
+
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-top">
+                      <span class="timeline-time mono">04:00</span>
+                      <span class="timeline-offset mono">T - 4 jam</span>
+                    </div>
+                    <strong class="timeline-title">Bangun &amp; Makan</strong>
+                    <span class="timeline-desc">Durasi 1 jam sebelum mandi</span>
+                  </div>
+                </label>
+
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-top">
+                      <span class="timeline-time mono">05:00</span>
+                      <span class="timeline-offset mono">T - 3 jam</span>
+                    </div>
+                    <strong class="timeline-title">Mandi</strong>
+                    <span class="timeline-desc">Durasi 1 jam sebelum persiapan berangkat</span>
+                  </div>
+                </label>
+
+                <label class="timeline-item" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-top">
+                      <span class="timeline-time mono">06:00</span>
+                      <span class="timeline-offset mono">T - 2 jam</span>
+                    </div>
+                    <strong class="timeline-title">Persiapan Berangkat Kuliah</strong>
+                    <span class="timeline-desc">Cek kartu KMT, charger, laptop, tugas kuliah</span>
+                  </div>
+                </label>
+
+                <label class="timeline-item is-highlight" role="listitem">
+                  <input type="checkbox" class="timeline-check" checked>
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-top">
+                      <span class="timeline-time mono">07:00</span>
+                      <span class="timeline-offset mono">T - 1 jam</span>
+                    </div>
+                    <strong class="timeline-title">Berangkat Naik Commuter Line (KRL)</strong>
+                    <span class="timeline-desc">Estimasi perjalanan rumah ke kampus 1 jam</span>
+                  </div>
+                </label>
+
+                <label class="timeline-item is-current" role="listitem">
+                  <input type="checkbox" class="timeline-check">
+                  <span class="timeline-box" aria-hidden="true"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-top">
+                      <span class="timeline-time mono">08:00</span>
+                      <span class="timeline-offset mono">T (Target)</span>
+                    </div>
+                    <strong class="timeline-title">Tiba di Kampus &amp; Siap Absen</strong>
+                    <span class="timeline-desc">Verifikasi GPS &le; 100 m &amp; swafoto real-time</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="info-callout">
+                <strong>Logika Dinamis:</strong> Jika kelas 08:00 ditandai <em>Kelas Kosong</em>, jadwal mundur otomatis bergeser mengikuti kelas aktif berikutnya (10:30 WIB &rarr; berangkat KRL 09:30 WIB).
+              </div>
+            </section>
+
+            <!-- Modul 3 (EXP-01, EXP-02, EXP-03): Daily Expense Tracker -->
+            <section class="panel" id="pengeluaran" aria-labelledby="heading-pengeluaran">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-pengeluaran" class="panel-title">Pengeluaran Harian</h2>
+                  <p class="panel-subtitle">Ringkasan kategori &amp; riwayat 30 Nov 2026</p>
+                </div>
+                <a href="#modal-pengeluaran" class="btn btn-primary btn-sm">+ Tambah</a>
+              </div>
+
+              <!-- Stacked Bar Distribusi Kategori Bulan Ini -->
+              <div class="expense-summary-box">
+                <div class="expense-totals">
+                  <div>
+                    <span class="expense-label">Hari Ini</span>
+                    <strong class="expense-amount mono">Rp 42.500</strong>
+                  </div>
+                  <div class="expense-right">
+                    <span class="expense-label">Bulan Nov 2026</span>
+                    <strong class="expense-amount-sub mono">Rp 845.000</strong>
+                  </div>
+                </div>
+
+                <div class="stacked-bar" role="img" aria-label="Proporsi pengeluaran bulanan: Makan dan Minum 44 persen, Transportasi 36 persen, Akademik dan Kuliah 12 persen, Lain-lain 8 persen">
+                  <span class="seg seg-food" style="width: 44%;"></span>
+                  <span class="seg seg-transport" style="width: 36%;"></span>
+                  <span class="seg seg-academic" style="width: 12%;"></span>
+                  <span class="seg seg-other" style="width: 8%;"></span>
+                </div>
+
+                <ul class="category-legend">
+                  <li>
+                    <span class="swatch seg-food" aria-hidden="true"></span>
+                    <span>Makan &amp; Minum</span>
+                    <strong class="mono">44%</strong>
+                  </li>
+                  <li>
+                    <span class="swatch seg-transport" aria-hidden="true"></span>
+                    <span>Transportasi</span>
+                    <strong class="mono">36%</strong>
+                  </li>
+                  <li>
+                    <span class="swatch seg-academic" aria-hidden="true"></span>
+                    <span>Akademik &amp; Kuliah</span>
+                    <strong class="mono">12%</strong>
+                  </li>
+                  <li>
+                    <span class="swatch seg-other" aria-hidden="true"></span>
+                    <span>Lain-lain</span>
+                    <strong class="mono">8%</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Filter Tanggal Visual & Daftar Transaksi Hari Ini -->
+              <div class="expense-list-header">
+                <span class="expense-list-title">Riwayat Hari Ini</span>
+                <label class="date-filter">
+                  <span class="sr-only">Filter tanggal transaksi</span>
+                  <input type="date" value="2026-11-30" aria-label="Filter tanggal transaksi">
+                </label>
+              </div>
+
+              <ul class="tx-list">
+                <li class="tx-item">
+                  <span class="tx-icon tx-academic" aria-hidden="true">AK</span>
+                  <div class="tx-info">
+                    <strong class="tx-name">Print Makalah &amp; Jilid</strong>
+                    <span class="tx-meta">Akademik &amp; Kuliah &bull; 10:10</span>
+                  </div>
+                  <span class="tx-amount mono">-Rp 11.000</span>
+                </li>
+                <li class="tx-item">
+                  <span class="tx-icon tx-food" aria-hidden="true">MK</span>
+                  <div class="tx-info">
+                    <strong class="tx-name">Kopi Susu &amp; Roti Sarapan</strong>
+                    <span class="tx-meta">Makan &amp; Minum &bull; 07:45</span>
+                  </div>
+                  <span class="tx-amount mono">-Rp 18.000</span>
+                </li>
+                <li class="tx-item">
+                  <span class="tx-icon tx-transport" aria-hidden="true">TR</span>
+                  <div class="tx-info">
+                    <strong class="tx-name">Ojek Online ke Fasilkom</strong>
+                    <span class="tx-meta">Transportasi &bull; 07:35</span>
+                  </div>
+                  <span class="tx-amount mono">-Rp 10.000</span>
+                </li>
+                <li class="tx-item">
+                  <span class="tx-icon tx-transport" aria-hidden="true">TR</span>
+                  <div class="tx-info">
+                    <strong class="tx-name">Tap KRL St. Depok &ndash; St. UI</strong>
+                    <span class="tx-meta">Transportasi &bull; 07:05</span>
+                  </div>
+                  <span class="tx-amount mono">-Rp 3.500</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Mobile (Satu Tangan di KRL) -->
+  <nav class="bottom-nav" aria-label="Navigasi bawah mobile">
+    <a href="index.html" class="bottom-nav-item is-active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="rutinitas.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </svg>
+      <span>Rutinitas</span>
+    </a>
+    <a href="#modal-absen" class="bottom-nav-fab" aria-label="Absen Hadir GPS dan Selfie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+    </a>
+    <a href="jadwal.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="17" rx="2"/>
+        <path d="M8 2v4M16 2v4M3 10h18"/>
+      </svg>
+      <span>Jadwal</span>
+    </a>
+    <a href="pengeluaran.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M2 10h20"/>
+      </svg>
+      <span>Keuangan</span>
+    </a>
+  </nav>
+
+  <!-- Modal Pure-CSS #1: Verifikasi Presensi GPS & Swafoto Real-Time (ATT-01 & ATT-02) -->
+  <div id="modal-absen" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-absen-title">
+    <a href="#jadwal-hari-ini" class="modal-dismiss" aria-label="Tutup jendela presensi"></a>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-success">GPS Tervalidasi &bull; 42 m &le; 100 m</span>
+          <h2 id="modal-absen-title" class="modal-title">Presensi Mandiri (Swafoto Live)</h2>
+        </div>
+        <a href="#jadwal-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+
+      <div class="camera-preview">
+        <div class="camera-frame">
+          <div class="face-guide" aria-hidden="true"></div>
+          <span class="camera-live-pill">LIVE &bull; KAMERA DEPAN</span>
+          <div class="camera-watermark mono">
+            <span>30 Nov 2026 &bull; 07:56:14 WIB</span>
+            <span>Algoritma &amp; Pemrograman &mdash; Fasilkom R.302</span>
+            <span>GPS: -6.3645, 106.8286 (Jarak 42 m)</span>
+          </div>
+        </div>
+        <p class="camera-note">
+          Unggah foto dari galeri dinonaktifkan. Swafoto diambil langsung melalui kamera perangkat dan diberi <em>watermark</em> otomatis.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#jadwal-hari-ini" class="btn btn-outline">Batal</a>
+        <a href="#jadwal-hari-ini" class="btn btn-success">Ambil Swafoto &amp; Konfirmasi Hadir</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pure-CSS #2: Input Pengeluaran Cepat (EXP-01 & EXP-02) -->
+  <div id="modal-pengeluaran" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-exp-title">
+    <a href="#pengeluaran" class="modal-dismiss" aria-label="Tutup form pengeluaran"></a>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-info">Input Cepat</span>
+          <h2 id="modal-exp-title" class="modal-title">Catat Pengeluaran Harian</h2>
+        </div>
+        <a href="#pengeluaran" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+
+      <form class="form-stack" action="#pengeluaran">
+        <label class="field">
+          <span class="field-label">Nominal (Rp)</span>
+          <input type="number" min="500" step="500" placeholder="Contoh: 15000" required>
+        </label>
+
+        <fieldset class="field">
+          <legend class="field-label">Kategori Pengeluaran</legend>
+          <div class="category-picker">
+            <label class="cat-option">
+              <input type="radio" name="kategori" value="Transport" checked>
+              <span>Transportasi</span>
+            </label>
+            <label class="cat-option">
+              <input type="radio" name="kategori" value="Makan">
+              <span>Makan &amp; Minum</span>
+            </label>
+            <label class="cat-option">
+              <input type="radio" name="kategori" value="Kuliah">
+              <span>Akademik</span>
+            </label>
+            <label class="cat-option">
+              <input type="radio" name="kategori" value="Lainnya">
+              <span>Lain-lain</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field-label">Catatan Singkat</span>
+          <input type="text" placeholder="Misal: Tap KRL pulang atau makan siang kantin">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Tanggal &amp; Waktu</span>
+          <input type="datetime-local" value="2026-11-30T12:15">
+        </label>
+
+        <div class="modal-footer">
+          <a href="#pengeluaran" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pure-CSS #3: Tambah Kelas Pengganti (SCH-04) -->
+  <div id="modal-pengganti" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-rep-title">
+    <a href="#jadwal-hari-ini" class="modal-dismiss" aria-label="Tutup form kelas pengganti"></a>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-purple">Jadwal Insidental</span>
+          <h2 id="modal-rep-title" class="modal-title">Tambah Kelas Pengganti</h2>
+        </div>
+        <a href="#jadwal-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+
+      <form class="form-stack" action="#jadwal-hari-ini">
+        <label class="field">
+          <span class="field-label">Mata Kuliah</span>
+          <select>
+            <option>Algoritma &amp; Pemrograman</option>
+            <option>Basis Data Lanjut</option>
+            <option>Jaringan Komputer</option>
+            <option>Etika Profesi TI</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Tanggal Pengganti</span>
+            <input type="date" value="2026-12-02">
+          </label>
+          <label class="field">
+            <span class="field-label">Gedung / Ruangan</span>
+            <input type="text" placeholder="Gedung Fasilkom R.201">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Jam Mulai</span>
+            <input type="time" value="13:00">
+          </label>
+          <label class="field">
+            <span class="field-label">Jam Selesai</span>
+            <input type="time" value="15:00">
+          </label>
+        </div>
+
+        <p class="form-hint">
+          Jadwal pengganti hanya berlaku pada tanggal terpilih dan tidak menimpa jadwal master mingguan.
+        </p>
+
+        <div class="modal-footer">
+          <a href="#jadwal-hari-ini" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Tambahkan Sesi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pure-CSS #4: Tandai Kelas Kosong (SCH-03) -->
+  <div id="modal-kelas-kosong" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-empty-title">
+    <a href="#jadwal-hari-ini" class="modal-dismiss" aria-label="Tutup konfirmasi kelas kosong"></a>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-neutral">Status Netral</span>
+          <h2 id="modal-empty-title" class="modal-title">Tandai Sebagai Kelas Kosong?</h2>
+        </div>
+        <a href="#jadwal-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <p class="modal-body-text">
+        Sesi yang ditandai <strong>Kelas Kosong / Ditiadakan</strong> tidak mewajibkan presensi, tidak dihitung bolos, dan tidak mengurangi persentase kehadiran. Jika ini kelas pertama hari ini, timeline rutinitas KRL akan dihitung ulang otomatis ke kelas aktif berikutnya.
+      </p>
+      <div class="modal-footer">
+        <a href="#jadwal-hari-ini" class="btn btn-outline">Batal</a>
+        <a href="#jadwal-hari-ini" class="btn btn-primary">Konfirmasi Kelas Kosong</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pure-CSS #5: Status Izin / Sakit (ATT-03) -->
+  <div id="modal-status-izin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-izin-title">
+    <a href="#jadwal-hari-ini" class="modal-dismiss" aria-label="Tutup form izin atau sakit"></a>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-warning">Status Kehadiran</span>
+          <h2 id="modal-izin-title" class="modal-title">Catat Izin / Sakit</h2>
+        </div>
+        <a href="#jadwal-hari-ini" class="modal-close" aria-label="Tutup">&times;</a>
+      </div>
+      <form class="form-stack" action="#jadwal-hari-ini">
+        <label class="field">
+          <span class="field-label">Keterangan (Opsional)</span>
+          <textarea rows="3" placeholder="Misal: Sakit demam atau keperluan keluarga"></textarea>
+        </label>
+        <div class="modal-footer">
+          <a href="#jadwal-hari-ini" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan Status Izin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
