@@ -46,3 +46,4 @@ eslint.config.mjs
 *.log
 .DS_Store
 .vercel
+prototype

@@ -53,7 +53,9 @@ USER node
 CMD ["node", "scripts/migrate.mjs"]
 
 # --- Runner: the app. Keep last so it stays the default build target ----------
-FROM runtime AS runner
+# Inherits migrator so single-image hosts (e.g. Railway preDeployCommand) can
+# run `node scripts/migrate.mjs` before starting `node server.js`.
+FROM migrator AS runner
 USER node
 EXPOSE 3000
 
